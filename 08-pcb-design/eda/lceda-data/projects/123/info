@@ -1,0 +1,39 @@
+{
+  "uuid": "968b895f5e35736f4187dc571d9c0b24",
+  "path": "Offline/123",
+  "name": "123",
+  "content": "",
+  "created_at": "2026-11-13 18:47:44",
+  "updated_at": "2026-11-13 18:47:44",
+  "stick": "",
+  "documents": [
+    {
+      "uuid": "31974736d05cd11b0b5785901e36094c",
+      "title": "Sheet_1",
+      "description": "",
+      "docType": "1",
+      "master": "",
+      "thumb": "/images/thumb-default.png",
+      "components": {},
+      "BOM": [
+        [
+          "Value",
+          "Quantity",
+          "Package",
+          "Components",
+          "CustomPara"
+        ]
+      ],
+      "updateTime": 1794566864,
+      "createTime": 1794566864,
+      "histories": [],
+      "created_at": "2026-11-13 18:47:44",
+      "updated_at": "2026-11-13 18:47:44"
+    }
+  ],
+  "sort": [],
+  "title": "123",
+  "foldername": "123",
+  "schfilename": "123.json",
+  "schfilemtime": 1794566864578
+}
