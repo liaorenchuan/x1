@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3：3D设计 · 廖仁川的 HTMLLog</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-name">廖仁川</span>
+      <span class="brand-sub">从代码到实物 · HTMLLog</span>
+    </a>
+    <nav class="topnav" aria-label="站点导航">
+      <a href="index.html">目录</a>
+      <a href="https://github.com/liaorenchuan/x1" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="pager" aria-label="章节翻页">
+    <a class="prev" href="2.html">← 2：Git项目管理</a>
+    <a class="next" href="4.html">4：3D打印 →</a>
+  </nav>
+
+  <article>
+    <p class="kicker">第 3 章</p>
+    <h1>3：3D设计</h1>
+    <p class="meta">2026.12.18</p>
+
+    <h2>工具</h2>
+    <p>使用 <strong>Blender</strong> 进行建模，源文件和导出的 STL 文件整理在仓库的 <code>03-3d-design/</code> 目录中（<code>models/</code> 为 Blender 源文件，<code>exports/</code> 为 STL 导出件）。</p>
+
+    <h2>模型文件</h2>
+    <table>
+      <thead>
+        <tr><th>文件</th><th>类型</th><th>修改时间</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>未命名.blend</code></td><td>Blender 源文件</td><td>2026-11-13</td></tr>
+        <tr><td><code>未命名.stl</code></td><td>STL 导出</td><td>2026-11-18</td></tr>
+        <tr><td><code>lrc.stl</code>、<code>lrc2.stl</code></td><td>STL 导出</td><td>2026-11-13</td></tr>
+        <tr><td><code>lrc2.3mf</code></td><td>3MF 文件</td><td>2026-11-13</td></tr>
+        <tr><td><code>11.18.blend</code></td><td>Blender 源文件</td><td>2026-11-18</td></tr>
+        <tr><td><code>11.18.stl</code>、<code>11.18.2.stl</code></td><td>STL 导出</td><td>2026-11-18</td></tr>
+        <tr><td><code>11.18.2.3mf</code></td><td>3MF 文件</td><td>2026-11-18</td></tr>
+        <tr><td><code>未命名.blend1</code></td><td>Blender 自动备份</td><td>2026-11-13</td></tr>
+      </tbody>
+    </table>
+
+    <h2>过程说明</h2>
+    <p>从文件时间可以看出两轮修改：11 月 13 日完成了最初一批模型（<code>lrc</code> 系列、<code>未命名.blend</code>），11 月 18 日又做了一次修改，并重新导出了 STL 与 3MF 文件（<code>11.18</code> 系列）。</p>
+
+    <p>建模过程：在 Blender 中先用基础几何体搭出大致形状，再通过编辑模式调整尺寸和细节，完成后导出 STL 交给切片软件处理；11 月 18 日的版本对模型做了进一步修改后重新导出。</p>
+  </article>
+
+  <nav class="pager" aria-label="章节翻页">
+    <a class="prev" href="2.html">← 2：Git项目管理</a>
+    <a class="next" href="4.html">4：3D打印 →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>廖仁川 · 2023112417 · 计算机科学与技术</p>
+    <p><a href="index.html">返回目录</a> · <a href="https://github.com/liaorenchuan/x1" target="_blank" rel="noopener">x1 仓库 ↗</a></p>
+  </div>
+</footer>
+</body>
+</html>

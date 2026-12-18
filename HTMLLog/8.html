@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8：PCB设计 · 廖仁川的 HTMLLog</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-name">廖仁川</span>
+      <span class="brand-sub">从代码到实物 · HTMLLog</span>
+    </a>
+    <nav class="topnav" aria-label="站点导航">
+      <a href="index.html">目录</a>
+      <a href="https://github.com/liaorenchuan/x1" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="pager" aria-label="章节翻页">
+    <a class="prev" href="7.html">← 7：中期创客项目</a>
+    <a class="next" href="9.html">9：激光切割 →</a>
+  </nav>
+
+  <article>
+    <p class="kicker">第 8 章</p>
+    <h1>8：PCB设计</h1>
+    <p class="meta">2026.12.18</p>
+
+    <h2>PCB 是什么</h2>
+    <p>PCB（印制电路板）用铜箔走线代替杜邦线，把元器件固定并可靠地连接起来，比面包板上的飞线更稳定，也适合小型化。</p>
+
+    <h2>设计流程</h2>
+    <ol>
+      <li><strong>原理图：</strong>画出电路连接关系。</li>
+      <li><strong>封装与布局：</strong>给元件指定封装，按功能分区摆放。</li>
+      <li><strong>布线：</strong>用铜箔走线把各引脚连起来，电源和地线适当加宽。</li>
+      <li><strong>检查：</strong>用设计规则检查（DRC）排查间距、短路等问题。</li>
+      <li><strong>输出打样：</strong>导出 Gerber 文件交给厂家生产。</li>
+    </ol>
+
+    <h2>工具与工程</h2>
+    <p>使用<strong>嘉立创 EDA（LCEDA）</strong>离线模式，工程文件保存在仓库的 <code>08-pcb-design/eda/lceda-data/projects/</code> 目录中：</p>
+    <table>
+      <thead>
+        <tr><th>工程</th><th>创建 / 更新时间</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>New Project</code></td><td>2026-11-11</td><td>空白原理图图页 Sheet_1</td></tr>
+        <tr><td><code>123</code></td><td>2026-11-13</td><td>空白原理图图页 Sheet_1</td></tr>
+      </tbody>
+    </table>
+
+    <h2>设计要点</h2>
+    <ul>
+      <li>走线尽量短、直，避免直角和交叉。</li>
+      <li>电源线和地线比信号线宽一些。</li>
+      <li>放元件前先确认封装和引脚顺序是否正确。</li>
+    </ul>
+  </article>
+
+  <nav class="pager" aria-label="章节翻页">
+    <a class="prev" href="7.html">← 7：中期创客项目</a>
+    <a class="next" href="9.html">9：激光切割 →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>廖仁川 · 2023112417 · 计算机科学与技术</p>
+    <p><a href="index.html">返回目录</a> · <a href="https://github.com/liaorenchuan/x1" target="_blank" rel="noopener">x1 仓库 ↗</a></p>
+  </div>
+</footer>
+</body>
+</html>

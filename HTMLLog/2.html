@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2：Git项目管理 · 廖仁川的 HTMLLog</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-name">廖仁川</span>
+      <span class="brand-sub">从代码到实物 · HTMLLog</span>
+    </a>
+    <nav class="topnav" aria-label="站点导航">
+      <a href="index.html">目录</a>
+      <a href="https://github.com/liaorenchuan/x1" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="pager" aria-label="章节翻页">
+    <a class="prev" href="1.html">← 1：什么是创客</a>
+    <a class="next" href="3.html">3：3D设计 →</a>
+  </nav>
+
+  <article>
+    <p class="kicker">第 2 章</p>
+    <h1>2：Git项目管理</h1>
+    <p class="meta">2026.12.18</p>
+
+    <h2>课程个人仓库</h2>
+    <p>课程中的文件统一放在 GitHub 仓库 <a href="https://github.com/liaorenchuan/x1" target="_blank" rel="noopener">liaorenchuan/x1 ↗</a> 中，本日志网站也放在这个仓库的 <code>HTMLLog/</code> 目录下。</p>
+
+    <h2>仓库结构（当前）</h2>
+    <pre><code>x1/
+├─ README.MD            # 个人信息与目录索引
+├─ HTMLLog/             # 课程个人日志网站
+├─ 00-about-me/         # 00 个人简介
+├─ 01-what-is-maker/    # 01 什么是创客
+├─ 02-git/              # 02 Git 项目管理
+├─ 03-3d-design/        # 03 3D 设计：Blender 源文件 + STL 导出
+├─ 04-3d-printing/      # 04 3D 打印：切片文件 3MF
+├─ 05-soldering/        # 05 电子焊接
+├─ 06-embedded/         # 06 嵌入式计算：ESP32 程序与文档
+├─ 07-midterm/          # 07 中期创客项目
+├─ 08-pcb-design/       # 08 PCB 设计：嘉立创 EDA 工程
+├─ 09-laser-cutting/    # 09 激光切割：图纸
+├─ 10-design-thinking/  # 10 设计思维
+└─ 11-final-project/    # 11 期末创新项目：气体与温度检测模块</code></pre>
+    <p>每个章节文件夹里都有对应的记录：说明文档、模型文件、程序源码或工程文件，与日志的 12 个章节一一对应。本地完整的 ESP32 开发工具链与资料目录 <code>esp32/</code> 未纳入 git。</p>
+
+    <h2>提交历史</h2>
+    <table>
+      <thead>
+        <tr><th>时间</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2026-11-04</td><td>创建 <code>README.MD</code>，写入姓名、学号、专业</td></tr>
+        <tr><td>2026-11-04</td><td>修改 <code>README.MD</code>（提交说明只写了“无”）</td></tr>
+        <tr><td>2026-11-13</td><td>3d 建模作业和 eda 工程</td></tr>
+        <tr><td>2026-11-18</td><td>改了模型又导出一次</td></tr>
+        <tr><td>2026-12-16</td><td>esp32 实验代码（点灯、tft 屏幕）</td></tr>
+        <tr><td>2026-12-18</td><td>中期项目 做的 wifi 信息屏</td></tr>
+        <tr><td>2026-12-18</td><td>期末项目 气体温度检测模块</td></tr>
+        <tr><td>2026-12-18</td><td>补上课程日志 HTMLLog 和各章的说明</td></tr>
+      </tbody>
+    </table>
+
+    <h2>反思：提交信息要写给未来的自己看</h2>
+    <p>最早两次提交的说明都只写了“无”。隔了一段时间回头看，仅凭提交记录已经看不出每次到底改了什么，只能点开 diff 才知道改的是 <code>README.MD</code>。后面就改成把改动内容写清楚。</p>
+    <p>比如这次补日志，提交说明写成“补上课程日志 HTMLLog 和各章的说明”，一看就知道做了什么。</p>
+
+    <h2>常用命令</h2>
+    <pre><code>git status
+git add .
+git commit -m "说明"
+git push</code></pre>
+  </article>
+
+  <nav class="pager" aria-label="章节翻页">
+    <a class="prev" href="1.html">← 1：什么是创客</a>
+    <a class="next" href="3.html">3：3D设计 →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>廖仁川 · 2023112417 · 计算机科学与技术</p>
+    <p><a href="index.html">返回目录</a> · <a href="https://github.com/liaorenchuan/x1" target="_blank" rel="noopener">x1 仓库 ↗</a></p>
+  </div>
+</footer>
+</body>
+</html>

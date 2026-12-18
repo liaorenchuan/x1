@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="200mm" height="150mm" viewBox="0 0 200 150">
+  <!-- 小盒子激光切割展开图（单位 mm，板材厚度 3mm，红线为切割路径） -->
+  <g fill="none" stroke="#d00000" stroke-width="0.3">
+    <!-- 底板 / 顶板 80x50 -->
+    <rect x="8" y="8" width="80" height="50"/>
+    <rect x="104" y="8" width="80" height="50"/>
+    <!-- 前板 / 后板 80x30 -->
+    <rect x="8" y="68" width="80" height="30"/>
+    <rect x="104" y="68" width="80" height="30"/>
+    <!-- 左侧板 / 右侧板 44x30 -->
+    <rect x="8" y="108" width="44" height="30"/>
+    <rect x="64" y="108" width="44" height="30"/>
+  </g>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="3.5" fill="#222222">
+    <text x="30" y="34">底板 80 x 50</text>
+    <text x="126" y="34">顶板 80 x 50</text>
+    <text x="24" y="84">前板 80 x 30</text>
+    <text x="120" y="84">后板 80 x 30</text>
+    <text x="14" y="124">左侧板 44 x 30</text>
+    <text x="70" y="124">右侧板 44 x 30</text>
+    <text x="116" y="114">红线 = 切割路径</text>
+    <text x="116" y="122">板材厚度 3mm</text>
+    <text x="116" y="130">尺寸单位 mm</text>
+  </g>
+</svg>

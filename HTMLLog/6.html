@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6：嵌入式计算 · 廖仁川的 HTMLLog</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-name">廖仁川</span>
+      <span class="brand-sub">从代码到实物 · HTMLLog</span>
+    </a>
+    <nav class="topnav" aria-label="站点导航">
+      <a href="index.html">目录</a>
+      <a href="https://github.com/liaorenchuan/x1" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="pager" aria-label="章节翻页">
+    <a class="prev" href="5.html">← 5：电子焊接</a>
+    <a class="next" href="7.html">7：中期创客项目 →</a>
+  </nav>
+
+  <article>
+    <p class="kicker">第 6 章</p>
+    <h1>6：嵌入式计算</h1>
+    <p class="meta">2026.12.18</p>
+
+    <p>本章记录了使用 Arduino 开发 ESP32 的过程：从点亮板载 LED、驱动 1.54 寸 ST7789 显示屏，到做出一个连接路由器并实时显示 WiFi 信息的“WiFi 信息屏”。</p>
+
+    <h2>开发板与硬件</h2>
+    <table>
+      <tbody>
+        <tr><th>开发板</th><td>DOIT ESP32 DevKit V1（30 针）</td></tr>
+        <tr><th>芯片</th><td>ESP32-D0WD-V3，双核 240MHz，4MB Flash</td></tr>
+        <tr><th>USB 转串口</th><td>Silicon Labs CP210x（Windows 下为 COM4）</td></tr>
+        <tr><th>板载 LED</th><td>GPIO2，高电平点亮（蓝色）</td></tr>
+        <tr><th>显示屏</th><td>1.54 寸 ST7789 SPI IPS，240×240，8 针</td></tr>
+        <tr><th>按键</th><td>EN（复位）、BOOT（GPIO0，按住可进入下载模式）</td></tr>
+      </tbody>
+    </table>
+
+    <h2>显示屏接线</h2>
+    <p>屏幕的 8 根线全部接在开发板同一侧排针上，尽量按屏幕丝印顺序对应。VCC 接 <strong>3V3</strong>，不能接 5V / VIN：</p>
+    <table>
+      <thead>
+        <tr><th>屏幕引脚</th><th>开发板排针</th><th>GPIO</th><th>作用</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>GND</td><td>GND</td><td>—</td><td>地</td></tr>
+        <tr><td>VCC</td><td>3V3</td><td>—</td><td>3.3V 供电</td></tr>
+        <tr><td>SCL</td><td>D15</td><td>15</td><td>SPI 时钟</td></tr>
+        <tr><td>SDA</td><td>D2</td><td>2</td><td>SPI 数据 MOSI（与板载蓝灯共用）</td></tr>
+        <tr><td>RST</td><td>D4</td><td>4</td><td>复位</td></tr>
+        <tr><td>DC</td><td>D5</td><td>5</td><td>数据 / 命令选择</td></tr>
+        <tr><td>CS</td><td>D18</td><td>18</td><td>片选</td></tr>
+        <tr><td>BL</td><td>D19</td><td>19</td><td>背光（高电平点亮）</td></tr>
+      </tbody>
+    </table>
+
+    <p>这组引脚不是 ESP32 默认的 SPI 引脚，需要先用 <code>SPI.begin()</code> 把硬件 SPI 重映射过去：</p>
+    <pre><code>#include &lt;SPI.h&gt;
+#include &lt;Adafruit_GFX.h&gt;
+#include &lt;Adafruit_ST7789.h&gt;
+
+#define TFT_SCLK 15
+#define TFT_MOSI 2
+#define TFT_RST  4
+#define TFT_DC   5
+#define TFT_CS   18
+#define TFT_BL   19
+
+Adafruit_ST7789 tft = Adafruit_ST7789(TFT_CS, TFT_DC, TFT_RST);
+
+// setup() 中：
+pinMode(TFT_BL, OUTPUT);
+digitalWrite(TFT_BL, HIGH);            // 打开背光
+SPI.begin(TFT_SCLK, -1, TFT_MOSI, -1); // 硬件 SPI 重映射到自定义引脚
+tft.init(240, 240);</code></pre>
+
+    <h2>开发环境</h2>
+    <ul>
+      <li>命令行工具：arduino-cli 1.6.0</li>
+      <li>开发板选项（FQBN）：<code>esp32:esp32:esp32doit-devkit-v1</code>，核心 <code>esp32:esp32</code> 3.3.12</li>
+      <li>库：Adafruit GFX 2.0.1、Adafruit ST7735 and ST7789 1.12.0</li>
+      <li>烧录端口：COM4，串口波特率 115200</li>
+    </ul>
+    <pre><code># 编译（编译产物放到 build\程序名，保持 projects 目录干净）
+arduino-cli compile --fqbn esp32:esp32:esp32doit-devkit-v1 --build-path build\tft_test projects\tft_test
+
+# 烧录
+arduino-cli upload -p COM4 --fqbn esp32:esp32:esp32doit-devkit-v1 --input-dir build\tft_test</code></pre>
+
+    <h2>实验程序</h2>
+    <table>
+      <thead>
+        <tr><th>程序</th><th>功能</th><th>结果</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>hello_test</code></td><td>板载 LED（GPIO2）每 0.5 秒翻转，串口 115200 打印消息</td><td>已实测：LED 闪烁，串口有输出</td></tr>
+        <tr><td><code>gpio2_test</code></td><td>只翻转 GPIO2，不使用串口，用来确认板载 LED 的引脚</td><td>已实测：蓝灯每 0.5 秒闪</td></tr>
+        <tr><td><code>tft_test</code></td><td>ST7789 显示青色 “Hello ESP32”、黄色小字和红绿蓝色块</td><td>已实测：显示正常、颜色正确</td></tr>
+        <tr><td><code>wifi_info</code></td><td>连接路由器，在屏幕上用中文显示 WiFi 信息，断线自动重连（中期创客项目，见 <a href="7.html">第 7 章</a>）</td><td>已实测：成功连接并显示</td></tr>
+      </tbody>
+    </table>
+
+    <h2>踩过的坑</h2>
+    <ol>
+      <li><strong>套件原理图和实物对不上。</strong>资料里的原理图是 38 针 CH340C 版本，而实物是 30 针 CP2102 版本，板载 LED 的位置也不同。最开始按错误原理图用 GPIO1（TXD0）点灯没有效果；后来对照实物引脚图并反复实测，确认蓝色 LED 接在 <strong>GPIO2</strong>，高电平点亮。</li>
+      <li><strong>SPI 引脚重映射。</strong>屏幕接在 GPIO15 / GPIO2，不是 ESP32 默认 SPI 引脚，直接调用 <code>tft.init()</code> 驱动不了；必须在 <code>tft.init()</code> 之前调用 <code>SPI.begin(15, -1, 2, -1)</code>。</li>
+      <li><strong>烧录卡在 Connecting。</strong>按住板上的 <strong>BOOT</strong> 键，短按一下 <strong>EN</strong> 再松开 BOOT，即可进入下载模式。</li>
+      <li><strong>屏幕供电。</strong>显示屏 VCC 只能接 3V3，不能接 5V；接线前先拔掉 USB，核对 GND / 3V3 不要接反。</li>
+    </ol>
+
+    <h2>项目：WiFi 信息显示屏（wifi_info）</h2>
+    <p>在掌握 LED 和屏幕之后，做了一块“WiFi 信息屏”：ESP32 连接 2.4GHz 路由器，把当前连接信息实时显示在 1.54 寸屏幕上。</p>
+
+    <h3>屏幕显示内容</h3>
+    <table>
+      <thead>
+        <tr><th>字段</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>网络</td><td>当前连接的 WiFi 名称（SSID）</td></tr>
+        <tr><td>状态</td><td>已连接（绿）/ 连接中…（黄）/ 已断开（红）</td></tr>
+        <tr><td>IP地址</td><td>ESP32 获取到的局域网 IP</td></tr>
+        <tr><td>网关 / 子网掩码 / DNS</td><td>路由器通过 DHCP 分配的网络参数</td></tr>
+        <tr><td>本机MAC / BSSID</td><td>ESP32 的 MAC 地址与路由器的 MAC 地址</td></tr>
+        <tr><td>信道</td><td>当前 WiFi 信道</td></tr>
+        <tr><td>信号</td><td>RSSI（dBm）、4 格信号条与百分比，每 2 秒刷新一次</td></tr>
+      </tbody>
+    </table>
+
+    <h3>实现要点</h3>
+    <ul>
+      <li><strong>状态机：</strong>开机显示“连接中…”动画；连上后显示绿色“已连接”并填入全部信息；掉线时显示红色“已断开”并清空网络参数，每 8 秒自动重连一次。</li>
+      <li><strong>中文显示：</strong>Adafruit GFX 默认字库不支持汉字，所以写了生成脚本，用系统宋体生成 12px（正文）和 16px（标题）的 1-bit 点阵字模 <code>cn_font.h</code>，再通过 <code>drawBitmap()</code> 绘制，与内置 ASCII 字体混排。</li>
+      <li><strong>串口同步输出：</strong>连上 WiFi 后，同时在串口 115200 打印一份同样的信息，方便在电脑上核对。</li>
+      <li><strong>WiFi 配置：</strong>网络名称和密码单独放在 <code>wifi_config.h</code> 中，不写进主程序。</li>
+    </ul>
+
+    <h3>实测结果</h3>
+    <p>烧录后复位，串口输出与屏幕显示一致：成功连接 2.4GHz 路由器，获得局域网 IP，RSSI 在 -33 dBm ~ -49 dBm 之间，信道 10，网关、子网掩码、DNS、MAC、BSSID 均正常显示。</p>
+
+    <div class="note">
+      程序源码与文档整理在仓库的 <code>06-embedded/</code> 目录中（<code>projects/</code> 三个基础实验程序、<code>docs/esp32-notes.md</code> 开发板笔记、<code>tools/gen_cn_font.ps1</code> 字模生成脚本）；中期项目 WiFi 信息屏的源码在 <code>07-midterm/project/wifi_info/</code>（见第 7 章）。本地完整的 ESP32 工具链与资料在 <code>esp32/</code> 目录，未纳入 git。
+    </div>
+  </article>
+
+  <nav class="pager" aria-label="章节翻页">
+    <a class="prev" href="5.html">← 5：电子焊接</a>
+    <a class="next" href="7.html">7：中期创客项目 →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>廖仁川 · 2023112417 · 计算机科学与技术</p>
+    <p><a href="index.html">返回目录</a> · <a href="https://github.com/liaorenchuan/x1" target="_blank" rel="noopener">x1 仓库 ↗</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4：3D打印 · 廖仁川的 HTMLLog</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-name">廖仁川</span>
+      <span class="brand-sub">从代码到实物 · HTMLLog</span>
+    </a>
+    <nav class="topnav" aria-label="站点导航">
+      <a href="index.html">目录</a>
+      <a href="https://github.com/liaorenchuan/x1" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="pager" aria-label="章节翻页">
+    <a class="prev" href="3.html">← 3：3D设计</a>
+    <a class="next" href="5.html">5：电子焊接 →</a>
+  </nav>
+
+  <article>
+    <p class="kicker">第 4 章</p>
+    <h1>4：3D打印</h1>
+    <p class="meta">2026.12.18</p>
+
+    <h2>基本流程</h2>
+    <ol>
+      <li><strong>建模：</strong>用 Blender 等软件设计三维模型（见 <a href="3.html">第 3 章：3D设计</a>）。</li>
+      <li><strong>导出：</strong>把模型导出为 STL 格式。</li>
+      <li><strong>切片：</strong>在切片软件中调整层高、填充率、支撑等参数，生成 3MF 文件。</li>
+      <li><strong>打印与后处理：</strong>打印完成后取下零件，修剪支撑，检查尺寸和装配。</li>
+    </ol>
+
+    <h2>常见参数与要点</h2>
+    <ul>
+      <li><strong>层高：</strong>常见 0.2mm，越小越精细但耗时更长。</li>
+      <li><strong>填充率：</strong>普通零件 15%~20% 即可兼顾强度和速度。</li>
+      <li><strong>材料：</strong>PLA 最常用，气味小、易打印。</li>
+      <li><strong>摆位：</strong>底面贴平热床可以减少悬垂和支撑。</li>
+    </ul>
+
+    <h2>仓库中的文件</h2>
+    <p>切片文件保存在 <code>04-3d-printing/slices/</code>，STL 导出件保存在 <code>03-3d-design/exports/</code>：</p>
+    <ul>
+      <li><strong>3MF：</strong><code>lrc2.3mf</code>（2026-11-13）、<code>11.18.2.3mf</code>（2026-11-18）。</li>
+      <li><strong>STL：</strong><code>lrc.stl</code>、<code>lrc2.stl</code>、<code>未命名.stl</code>、<code>11.18.stl</code>、<code>11.18.2.stl</code>。</li>
+    </ul>
+  </article>
+
+  <nav class="pager" aria-label="章节翻页">
+    <a class="prev" href="3.html">← 3：3D设计</a>
+    <a class="next" href="5.html">5：电子焊接 →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>廖仁川 · 2023112417 · 计算机科学与技术</p>
+    <p><a href="index.html">返回目录</a> · <a href="https://github.com/liaorenchuan/x1" target="_blank" rel="noopener">x1 仓库 ↗</a></p>
+  </div>
+</footer>
+</body>
+</html>

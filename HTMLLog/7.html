@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7：中期创客项目 · 廖仁川的 HTMLLog</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-name">廖仁川</span>
+      <span class="brand-sub">从代码到实物 · HTMLLog</span>
+    </a>
+    <nav class="topnav" aria-label="站点导航">
+      <a href="index.html">目录</a>
+      <a href="https://github.com/liaorenchuan/x1" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="pager" aria-label="章节翻页">
+    <a class="prev" href="6.html">← 6：嵌入式计算</a>
+    <a class="next" href="8.html">8：PCB设计 →</a>
+  </nav>
+
+  <article>
+    <p class="kicker">第 7 章</p>
+    <h1>7：中期创客项目 —— ESP32 WiFi 信息显示屏</h1>
+    <p class="meta">2026.12.18</p>
+
+    <h2>项目简介</h2>
+    <p>中期项目是一块基于 ESP32 的 <strong>WiFi 信息显示屏</strong>：ESP32 连接 2.4GHz 路由器后，把当前网络连接信息实时显示在 1.54 寸 ST7789 屏幕上（中文界面），掉线时自动重连。它把嵌入式计算中学到的 GPIO、SPI 屏幕驱动、中文字模和 WiFi 编程合在了一起。</p>
+
+    <h2>项目文件</h2>
+    <p>源码与说明整理在仓库的 <code>07-midterm/</code> 目录中：</p>
+    <pre><code>07-midterm/
+├─ README.md
+└─ project/
+   └─ wifi_info/
+      ├─ wifi_info.ino            # 主程序：连接路由器 + 状态机 + 界面刷新
+      ├─ cn_font.h                # 中文字模（宋体 12px 正文 / 16px 标题）
+      └─ wifi_config.example.h    # 账号配置模板（复制为 wifi_config.h 后填写）</code></pre>
+
+    <h2>硬件组成</h2>
+    <table>
+      <thead>
+        <tr><th>部分</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>主控</td><td>ESP32 DevKit V1（30 针，ESP32-D0WD-V3，4MB Flash）</td></tr>
+        <tr><td>显示</td><td>1.54 寸 ST7789 SPI IPS，240×240</td></tr>
+        <tr><td>屏幕接线</td><td>SCL=15, SDA=2, RST=4, DC=5, CS=18, BL=19, VCC=3V3, GND=GND</td></tr>
+        <tr><td>板载 LED</td><td>GPIO2（与屏幕 SDA 共用，刷新屏幕时微闪属正常）</td></tr>
+      </tbody>
+    </table>
+
+    <h2>屏幕显示内容（每 2 秒刷新）</h2>
+    <table>
+      <thead>
+        <tr><th>字段</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>网络</td><td>当前连接的 WiFi 名称（SSID）</td></tr>
+        <tr><td>状态</td><td>已连接（绿）/ 连接中…（黄）/ 已断开（红）</td></tr>
+        <tr><td>IP地址</td><td>ESP32 获取到的局域网 IP</td></tr>
+        <tr><td>网关 / 子网掩码 / DNS</td><td>DHCP 分配的网络参数</td></tr>
+        <tr><td>本机MAC / BSSID</td><td>ESP32 与路由器的 MAC 地址</td></tr>
+        <tr><td>信道</td><td>当前 WiFi 信道</td></tr>
+        <tr><td>信号</td><td>RSSI（dBm）、4 格信号条 + 百分比</td></tr>
+      </tbody>
+    </table>
+
+    <h2>实现要点</h2>
+    <ul>
+      <li><strong>状态机：</strong>开机显示“连接中…”动画；连上后显示绿色“已连接”并填入全部信息；掉线显示红色“已断开”并清空网络参数，每 8 秒自动重连一次。</li>
+      <li><strong>SPI 重映射：</strong>屏幕接在 GPIO15 / GPIO2，不是默认 SPI 引脚，需要 <code>SPI.begin(15, -1, 2, -1)</code> 后再 <code>tft.init(240, 240)</code>。</li>
+      <li><strong>中文显示：</strong>Adafruit GFX 默认字库不支持汉字，自建 12px / 16px 点阵字模 <code>cn_font.h</code>，用 <code>drawBitmap()</code> 与内置 ASCII 字体混排。</li>
+      <li><strong>WiFi 配置：</strong>网络名称和密码单独放在 <code>wifi_config.h</code> 中，不提交到仓库。</li>
+    </ul>
+
+    <h2>实测结果</h2>
+    <p>烧录后复位，串口输出与屏幕显示一致：成功连接 2.4GHz 路由器，获得局域网 IP，RSSI 约 -33 dBm ~ -49 dBm，信道 10，网关、子网掩码、DNS、MAC、BSSID 均正常显示。</p>
+
+    <h2>收获</h2>
+    <ul>
+      <li>先把目标限定小、先做出能跑的一版，再慢慢加功能——状态机、掉线重连、中文字模都是一步步加上去的。</li>
+      <li>程序和硬件要一起考虑，引脚共用（GPIO2 同时是板载 LED 和屏幕 SDA）要提前确认。</li>
+      <li>遇到问题先对照实物核对资料，这是套件原理图与实物不符时踩过的坑。</li>
+    </ul>
+  </article>
+
+  <nav class="pager" aria-label="章节翻页">
+    <a class="prev" href="6.html">← 6：嵌入式计算</a>
+    <a class="next" href="8.html">8：PCB设计 →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>廖仁川 · 2023112417 · 计算机科学与技术</p>
+    <p><a href="index.html">返回目录</a> · <a href="https://github.com/liaorenchuan/x1" target="_blank" rel="noopener">x1 仓库 ↗</a></p>
+  </div>
+</footer>
+</body>
+</html>

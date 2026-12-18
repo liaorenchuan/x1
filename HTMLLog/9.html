@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9：激光切割 · 廖仁川的 HTMLLog</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-name">廖仁川</span>
+      <span class="brand-sub">从代码到实物 · HTMLLog</span>
+    </a>
+    <nav class="topnav" aria-label="站点导航">
+      <a href="index.html">目录</a>
+      <a href="https://github.com/liaorenchuan/x1" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="pager" aria-label="章节翻页">
+    <a class="prev" href="8.html">← 8：PCB设计</a>
+    <a class="next" href="10.html">10：设计思维 →</a>
+  </nav>
+
+  <article>
+    <p class="kicker">第 9 章</p>
+    <h1>9：激光切割</h1>
+    <p class="meta">2026.12.18</p>
+
+    <h2>原理</h2>
+    <p>激光切割机用聚焦后的激光束沿设计好的路径切割或雕刻木板、亚克力等薄板材料。它的特点是：<strong>二维图纸在电脑里画，三维结构靠插槽拼起来</strong>。</p>
+
+    <h2>基本流程</h2>
+    <ol>
+      <li>用矢量软件画好切割图纸（SVG / DXF）。</li>
+      <li>把图纸导入激光切割软件，设置功率和速度。</li>
+      <li>固定板材、对焦，开始切割。</li>
+      <li>取下零件，利用板材厚度做榫卯、卡槽拼装。</li>
+    </ol>
+
+    <h2>图纸文件</h2>
+    <p>仓库 <code>09-laser-cutting/design/box-parts.svg</code> 中保存了一个 80 × 50 × 30 mm 小盒子的展开零件图：底板 / 顶板各 1 块（80 × 50）、前板 / 后板各 1 块（80 × 30）、左右侧板各 1 块（44 × 30），板材厚度按 3 mm 设计，红色线条为切割路径。</p>
+
+    <h2>设计要点</h2>
+    <ul>
+      <li>设计时考虑<strong>板材厚度和切缝宽度</strong>，插槽要比板材略宽或刚好。</li>
+      <li>零件之间尽量用插接结构连接，减少胶水。</li>
+      <li>不同材料需要的功率和速度不同，先切小块试一下。</li>
+      <li>切割时有明火风险，机器运行时人不能离开。</li>
+    </ul>
+
+    <h2>与 3D 打印对比</h2>
+    <p>激光切割速度快、适合板材类二维结构；3D 打印适合形状复杂的三维零件。两者配合使用可以取长补短。</p>
+  </article>
+
+  <nav class="pager" aria-label="章节翻页">
+    <a class="prev" href="8.html">← 8：PCB设计</a>
+    <a class="next" href="10.html">10：设计思维 →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>廖仁川 · 2023112417 · 计算机科学与技术</p>
+    <p><a href="index.html">返回目录</a> · <a href="https://github.com/liaorenchuan/x1" target="_blank" rel="noopener">x1 仓库 ↗</a></p>
+  </div>
+</footer>
+</body>
+</html>
