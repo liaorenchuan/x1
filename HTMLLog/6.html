@@ -45,6 +45,17 @@
       </tbody>
     </table>
 
+    <div class="photo-grid">
+      <figure class="photo">
+        <img src="../11-final-project/photos/esp32-board-front.jpg" alt="ESP32 DevKit V1 正面" loading="lazy">
+        <figcaption>ESP32 DevKit V1 正面</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="../11-final-project/photos/esp32-board-back.jpg" alt="ESP32 DevKit V1 背面" loading="lazy">
+        <figcaption>背面丝印 “ESP32 DEVKITV1”，30 针排针</figcaption>
+      </figure>
+    </div>
+
     <h2>显示屏接线</h2>
     <p>屏幕的 8 根线全部接在开发板同一侧排针上，尽量按屏幕丝印顺序对应。VCC 接 <strong>3V3</strong>，不能接 5V / VIN：</p>
     <table>
@@ -108,6 +119,11 @@ arduino-cli upload -p COM4 --fqbn esp32:esp32:esp32doit-devkit-v1 --input-dir bu
         <tr><td><code>wifi_info</code></td><td>连接路由器，在屏幕上用中文显示 WiFi 信息，断线自动重连（中期创客项目，见 <a href="7.html">第 7 章</a>）</td><td>已实测：成功连接并显示</td></tr>
       </tbody>
     </table>
+
+    <figure class="photo">
+      <img src="../11-final-project/photos/st7789-hello-test.jpg" alt="ST7789 屏幕显示 Hello ESP32 测试画面" loading="lazy">
+      <figcaption>tft_test 实测画面：ST7789 显示 “Hello ESP32” 和红、绿、蓝色块</figcaption>
+    </figure>
 
     <h2>踩过的坑</h2>
     <ol>

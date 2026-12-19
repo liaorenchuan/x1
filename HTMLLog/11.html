@@ -29,10 +29,10 @@
   <article>
     <p class="kicker">第 11 章</p>
     <h1>11：期末创新项目</h1>
-    <p class="meta">2026.12.18</p>
+    <p class="meta">2026.12.18 创建 · 2026.12.19 更新制作过程记录</p>
 
     <h2>项目名称：气体与温度检测模块</h2>
-    <p>这是一个基于 ESP32 的小型环境检测模块，同时装有<strong>气体传感器</strong>和<strong>温度传感器</strong>，可以实时采集周围的气体浓度和温度，显示在小屏幕上，数值超过设定阈值时发出声光提醒。</p>
+    <p>这是一个基于 ESP32 的小型环境检测模块，同时装有<strong>气体传感器</strong>和<strong>温度传感器</strong>，可以实时采集周围的气体浓度和温度，显示在小屏幕上，数值超过设定阈值时蜂鸣器鸣叫报警。</p>
 
     <h2>硬件组成</h2>
     <table>
@@ -44,7 +44,8 @@
         <tr><td>气体传感器</td><td>MQ-2 类气体传感器模块</td><td>检测烟雾、可燃气体等，输出模拟电压</td></tr>
         <tr><td>温度传感器</td><td>DHT11 温湿度传感器</td><td>单总线读取温度和湿度</td></tr>
         <tr><td>显示</td><td>1.54 寸 ST7789 SPI 屏幕（240×240）</td><td>显示气体浓度、温度与报警状态</td></tr>
-        <tr><td>报警</td><td>蜂鸣器 + LED</td><td>超阈值时声光提示</td></tr>
+        <tr><td>报警</td><td>有源蜂鸣器</td><td>超阈值时鸣叫提示（高电平触发）</td></tr>
+        <tr><td>外壳</td><td>白色 3D 打印外壳</td><td>把电路板装起来，顶部露出气体传感器探头，侧面留出 USB 口</td></tr>
       </tbody>
     </table>
 
@@ -63,24 +64,56 @@
       </tbody>
     </table>
 
+    <h2>制作过程</h2>
+    <ul class="timeline">
+      <li><time>12.13</time><span>用手机网页查看传感器上报的数据：温度 16.4°C、相对湿度 44.3%、MQ-2 气体响应 565/4095 ADC，页面提示传感器“预热及建立基线中”。</span></li>
+      <li><time>12.16</time><span>ESP32 的 LED 点灯实验和 ST7789 屏幕测试通过，拍下 “Hello ESP32” 测试画面，代码提交到仓库。</span></li>
+      <li><time>12.18</time><span>完成期末项目固件 <code>gas_temp_module</code>：MQ-2 采集、DHT11 温湿度、屏幕中文界面、蜂鸣器报警；整理项目文档并提交。</span></li>
+      <li><time>12.19</time><span>把制作过程照片整理进 <code>11-final-project/photos/</code>，补上本页的制作记录。</span></li>
+    </ul>
+
+    <h2>制作过程照片</h2>
+
+    <div class="photo-grid">
+      <figure class="photo">
+        <img src="../11-final-project/photos/esp32-board-front.jpg" alt="ESP32 DevKit V1 正面" loading="lazy">
+        <figcaption>开发板正面：ESP32 模组、CP2102 串口芯片，排针旁的引脚丝印（3V3、D15、D2、D4、D5、D18、D19…）</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="../11-final-project/photos/esp32-board-back.jpg" alt="ESP32 DevKit V1 背面" loading="lazy">
+        <figcaption>开发板背面：丝印 “ESP32 DEVKITV1”，30 针排针</figcaption>
+      </figure>
+    </div>
+
+    <figure class="photo">
+      <img src="../11-final-project/photos/st7789-hello-test.jpg" alt="ST7789 屏幕显示 Hello ESP32 测试画面" loading="lazy">
+      <figcaption>屏幕第一次点亮：<code>tft_test</code> 程序在 1.54 寸 ST7789 上显示 “Hello ESP32” 和红、绿、蓝色块（板子通过 USB 线连在笔记本上）</figcaption>
+    </figure>
+
+    <div class="photo-grid">
+      <figure class="photo">
+        <img src="../11-final-project/photos/phone-monitor-page.jpg" alt="手机上的环境监测页面" loading="lazy">
+        <figcaption>手机网页上的“室内环境监测”：温度 16.4°C、相对湿度 44.3%、MQ-2 气体响应 565/4095 ADC，页面提示“预热及建立基线中”，云端记录时间 2026-12-13 14:41:09</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="../11-final-project/photos/phone-hotspot.jpg" alt="手机热点设置" loading="lazy">
+        <figcaption>调试 WiFi 时用手机开的 2.4GHz 热点（ESP32 只支持 2.4GHz 网络，不支持 5GHz）</figcaption>
+      </figure>
+    </div>
+
+    <figure class="photo photo-narrow">
+      <img src="../11-final-project/photos/finished-device.jpg" alt="装进 3D 打印外壳的成品" loading="lazy">
+      <figcaption>装进白色 3D 打印外壳后的成品：顶部露出 MQ-2 气体传感器的金属探头，侧面留了 USB 口</figcaption>
+    </figure>
+
     <h2>工作流程</h2>
     <ol>
       <li>上电后初始化屏幕、气体传感器 ADC 和 DHT11。</li>
       <li>每 2 秒读取一次气体传感器的 ADC 值并换算成相对浓度，同时读取温度。</li>
       <li>在屏幕上显示当前气体浓度、温度和状态（正常 / 报警）。</li>
-      <li>当气体浓度或温度超过阈值时，点亮报警灯并让蜂鸣器鸣叫；回到正常范围后解除报警。</li>
+      <li>当气体浓度或温度超过阈值时蜂鸣器鸣叫，屏幕底部横幅变红显示“报警”；回到正常范围后自动解除。</li>
       <li>同时通过串口输出数据，方便在电脑上记录。</li>
     </ol>
-
-    <h2>项目文件</h2>
-    <p>项目的固件代码和说明文档放在仓库的 <code>11-final-project/</code> 目录中：</p>
-    <pre><code>11-final-project/
-├─ README.md                        # 硬件组成、接线表、编译烧录方法
-└─ firmware/
-   └─ gas_temp_module/
-      ├─ gas_temp_module.ino        # 主程序：采集、显示、报警
-      ├─ dht11.h / dht11.cpp        # DHT11 单总线驱动
-      └─ cn_font.h                  # 中文字模</code></pre>
 
     <h2>程序思路（简化）</h2>
     <pre><code>// 核心逻辑（与 gas_temp_module.ino 一致）
@@ -91,8 +124,38 @@ bool  alarm   = (gasRaw &gt; GAS_THRESHOLD_ADC) || (dhtOk &amp;&amp; temp &gt;= 
 digitalWrite(BUZZER_PIN, alarm ? HIGH : LOW);  // 蜂鸣器 GPIO25
 屏幕刷新气体、电压、温度、湿度，底部横幅显示“正常”或“报警”</code></pre>
 
+    <h2>踩过的坑（Bug 记录）</h2>
+    <ol>
+      <li><strong>套件原理图和实物对不上。</strong>资料里的原理图是 38 针 CH340C 版，实际拿到的是 30 针 CP2102 版，板载 LED 也不在 GPIO1（TXD0）而是在 <strong>GPIO2</strong>。按错误原理图点灯一直不亮，后来写了一个只用 GPIO2 翻转的最小程序 <code>gpio2_test</code> 才确认下来。</li>
+      <li><strong>中途换了开发板。</strong>一开始用的是 Lolin S2 Mini（ESP32-S2），和教程、资料里的引脚对不上，后来换成了 30 针的 ESP32 DevKit V1，后面所有实验都以它为准。</li>
+      <li><strong>屏幕点不亮。</strong>屏幕接在 GPIO15 / GPIO2，不是 ESP32 默认的 SPI 引脚，直接 <code>tft.init()</code> 没有反应；要先调用 <code>SPI.begin(15, -1, 2, -1)</code> 把硬件 SPI 重映射过去。</li>
+      <li><strong>汉字显示成问号。</strong>Adafruit GFX 默认字库没有汉字，于是写了 PowerShell 脚本 <code>gen_cn_font.ps1</code>，从系统宋体生成 12px / 16px 点阵字模 <code>cn_font.h</code>；字库里没有的字会显示成 <code>?</code>，加界面文字时要同步重新生成。</li>
+      <li><strong>烧录卡在 Connecting。</strong>按住板上的 BOOT 键，短按一下 EN 再松开 BOOT，就进入下载模式了；另外 COM4 同一时间只能被一个程序占用，串口监视器开着时烧录会失败。</li>
+      <li><strong>WiFi 连不上。</strong>手机热点要选 2.4GHz 频段，ESP32 不支持 5GHz；WiFi 名称和密码单独放在 <code>wifi_config.h</code> 里，不提交到仓库。</li>
+      <li><strong>气体传感器读数一开始偏高。</strong>MQ-2 上电后需要预热（约 20 秒以上）读数才趋于稳定，刚上电时数值偏高，手机页面也提示“预热及建立基线中”，等一会儿再看就平稳了。</li>
+      <li><strong>模拟输出的电压。</strong>气体传感器模块用 5V 供电时 AO 可能超过 3.3V，必须经分压电阻降到 3.3V 以内再接 GPIO34；GPIO34 是仅输入引脚，没有内部上下拉。</li>
+      <li><strong>DHT11 偶尔读不出来。</strong>读失败时屏幕上的温度显示黄色“读取失败”，湿度显示 “--”，下一轮继续重试，不会让程序卡住。</li>
+    </ol>
+
+    <h2>心情与体会</h2>
+    <p>这个项目做下来最大的感受是：<strong>硬件和写代码完全不是一回事</strong>。代码写错还能看报错，硬件接错就是“什么都不发生”。最开始按套件原理图用 GPIO1 点灯，灯死活不亮，那会儿确实有点懵，也有点怀疑是不是板子坏了；后来静下心写最简单的程序一个引脚一个引脚试，确认 LED 在 GPIO2 的那一刻才真正踏实下来——也从此养成了“先以实物为准，资料只作参考”的习惯。</p>
+    <p>第一次看到小屏幕亮起来、显示“Hello ESP32”和红绿蓝色块的时候特别开心，感觉之前折腾的接线和驱动都值了。再后来在手机上看到实时数据——16.4°C、44.3% 的湿度、MQ-2 的 565 读数——虽然只是几个数字，但那是自己接的传感器、自己写的程序跑出来的，很有成就感。</p>
+    <p>最后把它装进 3D 打印的外壳、露出金属探头和 USB 口的那一刻，它终于从一堆杜邦线变成了一件“像产品的东西”。当然也有不满意的地方：MQ-2 现在读的还是 ADC 原始值和换算出的电压，没有做真正的浓度标定；外壳的开口和走线也还能再优化；界面上还可以加趋势曲线或者把数据存下来。后面的改进方向就是把这些一点点补上。</p>
+    <p>这次老师提醒要随时更新 HTMLLog、把制作过程记录下来，我也体会到过程本身和结果一样重要：当时觉得“这有什么好记的”的报错和弯路，回头看其实是最真实、最有意思的部分。</p>
+
+    <h2>项目文件</h2>
+    <p>项目的固件代码、说明文档和制作过程照片放在仓库的 <code>11-final-project/</code> 目录中：</p>
+    <pre><code>11-final-project/
+├─ README.md                        # 硬件组成、接线表、编译烧录方法
+├─ photos/                          # 制作过程照片
+└─ firmware/
+   └─ gas_temp_module/
+      ├─ gas_temp_module.ino        # 主程序：采集、显示、报警
+      ├─ dht11.h / dht11.cpp        # DHT11 单总线驱动
+      └─ cn_font.h                  # 中文字模</code></pre>
+
     <h2>项目小结</h2>
-    <p>这个模块把嵌入式计算中学到的 ADC 采集、传感器读取、屏幕显示和 IO 输出串在了一起，结构简单、功能完整：既能实时看到气体和温度数据，又能在异常时提醒。后续可以再加 3D 打印外壳，把它做成一个能放在桌面上的小设备。</p>
+    <p>这个模块把嵌入式计算中学到的 ADC 采集、传感器读取、屏幕显示和 IO 输出串在了一起，结构简单、功能完整：既能实时看到气体和温度数据，又能在异常时提醒。现在已经装上了 3D 打印外壳，后续可以继续做传感器标定、数据记录和界面优化，把它做成一个真正能放在桌面上的小设备。</p>
   </article>
 
   <nav class="pager" aria-label="章节翻页">

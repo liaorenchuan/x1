@@ -1,0 +1,5 @@
+# 本地 Arduino 工具链、核心与资料（体积大，不纳入仓库）
+esp32/
+
+# 含 WiFi 名称/密码的本地配置（仓库里只保留 wifi_config.example.h）
+**/wifi_config.h

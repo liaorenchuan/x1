@@ -9,12 +9,23 @@
 ```text
 11-final-project/
 ├─ README.md                        # 本说明
+├─ photos/                          # 制作过程照片
 └─ firmware/
    └─ gas_temp_module/
       ├─ gas_temp_module.ino        # 主程序
       ├─ dht11.h / dht11.cpp        # DHT11 单总线驱动
       └─ cn_font.h                  # 中文字模（由 esp32/tools/gen_cn_font.ps1 生成）
 ```
+
+## 制作过程照片（photos/）
+
+| 文件 | 内容 |
+|---|---|
+| `esp32-board-front.jpg` / `esp32-board-back.jpg` | ESP32 DevKit V1 开发板正反面 |
+| `st7789-hello-test.jpg` | ST7789 屏幕 “Hello ESP32” 测试画面 |
+| `phone-monitor-page.jpg` | 手机网页上的环境监测数据（温度、湿度、MQ-2 ADC 值） |
+| `phone-hotspot.jpg` | 调试 WiFi 用的手机 2.4GHz 热点设置 |
+| `finished-device.jpg` | 装进白色 3D 打印外壳后的成品 |
 
 ## 硬件组成
 
@@ -25,6 +36,7 @@
 | 温度传感器 | DHT11 温湿度传感器 | 单总线读取温度和湿度 |
 | 显示 | 1.54 寸 ST7789 SPI IPS（240×240） | 中文显示气体读数、电压、温湿度、状态 |
 | 报警 | 有源蜂鸣器 | 超阈值时鸣叫 |
+| 外壳 | 白色 3D 打印外壳 | 顶部露出气体传感器探头，侧面留 USB 口 |
 
 ## 接线
 
