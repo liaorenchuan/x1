@@ -29,7 +29,7 @@
   <article>
     <p class="kicker">第 11 章</p>
     <h1>11：期末创新项目</h1>
-    <p class="meta">2026.12.18 创建 · 2026.12.19 更新制作过程记录</p>
+    <p class="meta">2026.12.18 创建 · 2026.12.24 补充云端监测交付包</p>
 
     <h2>项目名称：气体与温度检测模块</h2>
     <p>这是一个基于 ESP32 的小型环境检测模块，同时装有<strong>气体传感器</strong>和<strong>温度传感器</strong>，可以实时采集周围的气体浓度和温度，显示在小屏幕上，数值超过设定阈值时蜂鸣器鸣叫报警。</p>
@@ -48,6 +48,8 @@
         <tr><td>外壳</td><td>白色 3D 打印外壳</td><td>把电路板装起来，顶部露出气体传感器探头，侧面留出 USB 口</td></tr>
       </tbody>
     </table>
+
+    <p>项目另有一个<strong>云端监测版（交付包）</strong>：用 AHT20 测量温湿度、MQ-2 采集气体，ESP32 每 5 秒把数据上报到巴法云，手机 App 显示温度、相对湿度和气体读数，超阈值时页面变红并震动提醒，配套的 3D 打印外壳模型（盒体 + 盖子）放在 <code>11-final-project/enclosure/</code>。</p>
 
     <h2>接线规划</h2>
     <table>
@@ -70,6 +72,7 @@
       <li><time>12.16</time><span>ESP32 的 LED 点灯实验和 ST7789 屏幕测试通过，拍下 “Hello ESP32” 测试画面，代码提交到仓库。</span></li>
       <li><time>12.18</time><span>完成期末项目固件 <code>gas_temp_module</code>：MQ-2 采集、DHT11 温湿度、屏幕中文界面、蜂鸣器报警；整理项目文档并提交。</span></li>
       <li><time>12.19</time><span>把制作过程照片整理进 <code>11-final-project/photos/</code>，补上本页的制作记录。</span></li>
+      <li><time>12.24</time><span>整理期末项目的云端监测交付包：手机端 App（uni-app）、巴法云上报固件 <code>getSenor</code> 和 3D 打印外壳模型，归档到 <code>11-final-project/</code>。</span></li>
     </ul>
 
     <h2>制作过程照片</h2>
@@ -144,15 +147,20 @@ digitalWrite(BUZZER_PIN, alarm ? HIGH : LOW);  // 蜂鸣器 GPIO25
     <p>这次老师提醒要随时更新 HTMLLog、把制作过程记录下来，我也体会到过程本身和结果一样重要：当时觉得“这有什么好记的”的报错和弯路，回头看其实是最真实、最有意思的部分。</p>
 
     <h2>项目文件</h2>
-    <p>项目的固件代码、说明文档和制作过程照片放在仓库的 <code>11-final-project/</code> 目录中：</p>
+    <p>项目的固件代码、手机端、外壳模型、说明文档和制作过程照片放在仓库的 <code>11-final-project/</code> 目录中：</p>
     <pre><code>11-final-project/
-├─ README.md                        # 硬件组成、接线表、编译烧录方法
+├─ README.md                        # 硬件组成、接线表、本地配置、编译烧录方法
 ├─ photos/                          # 制作过程照片
+├─ app/                             # 云端监测版手机端（uni-app）
+├─ enclosure/                       # 云端监测版 3D 打印外壳（STL / SLDPRT）
 └─ firmware/
-   └─ gas_temp_module/
-      ├─ gas_temp_module.ino        # 主程序：采集、显示、报警
-      ├─ dht11.h / dht11.cpp        # DHT11 单总线驱动
-      └─ cn_font.h                  # 中文字模</code></pre>
+   ├─ gas_temp_module/              # 本地屏幕版：采集、显示、报警
+   │  ├─ gas_temp_module.ino        # 主程序
+   │  ├─ dht11.h / dht11.cpp        # DHT11 单总线驱动
+   │  └─ cn_font.h                  # 中文字模
+   └─ getSenor/                     # 云端监测版：AHT20 + MQ-2 + 巴法云
+      ├─ getSenor.ino               # 主程序
+      └─ secrets.h.example          # 本地配置模板（WiFi、巴法云 UID）</code></pre>
 
     <h2>项目小结</h2>
     <p>这个模块把嵌入式计算中学到的 ADC 采集、传感器读取、屏幕显示和 IO 输出串在了一起，结构简单、功能完整：既能实时看到气体和温度数据，又能在异常时提醒。现在已经装上了 3D 打印外壳，后续可以继续做传感器标定、数据记录和界面优化，把它做成一个真正能放在桌面上的小设备。</p>

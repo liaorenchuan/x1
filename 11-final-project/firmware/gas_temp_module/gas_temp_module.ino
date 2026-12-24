@@ -8,7 +8,7 @@
 //   - 气体读数或温度超过阈值时：蜂鸣器（GPIO25）响，屏幕底部红色显示“报警”
 //   - 串口 115200 同步输出一份数据
 //
-// 接线与说明见仓库 final_project/README.md；屏幕接线与 esp32/projects/tft_test 相同
+// 接线与说明见仓库 11-final-project/README.md；屏幕接线与 esp32/projects/tft_test 相同
 // 中文字模 cn_font.h 由 esp32/tools/gen_cn_font.ps1 生成
 
 #include <SPI.h>
